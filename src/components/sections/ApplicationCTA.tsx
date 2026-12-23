@@ -4,10 +4,20 @@ import { Section } from "@/components/layout";
 import { Button, Eyebrow } from "@/components/ui";
 import { Reveal, Stagger } from "@/components/motion";
 import { site } from "@/lib/site";
+import { useFestive } from "@/hooks/useFestive";
 
 export function ApplicationCTA() {
+  const festive = useFestive();
+
   return (
-    <Section id="apply" tone="navyDark" size="lg" grain aria-labelledby="cta-heading">
+    <Section
+      id="apply"
+      tone="navyDark"
+      size="lg"
+      grain
+      snow={festive}
+      aria-labelledby="cta-heading"
+    >
       {/* Warm glow so the closing panel doesn't read as flat as the mid-page navy. */}
       <div
         aria-hidden="true"
@@ -32,15 +42,27 @@ export function ApplicationCTA() {
 
         <Reveal className="mt-5">
           <p className="text-lead text-cream/65 max-w-lg text-pretty">
-            Applications for the 2026 cohort are now open. Places are limited.
+            {site.applicationsOpen
+              ? "Applications for the 2026 cohort are now open. Places are limited."
+              : "Applications for the next cohort will open soon."}
           </p>
         </Reveal>
 
-        <Reveal className="mt-11">
-          <Button variant="primary" size="lg" href={site.applyUrl}>
-            Apply Now
-          </Button>
-        </Reveal>
+        {site.applicationsOpen && (
+          <Reveal className="mt-11">
+            <Button variant="primary" size="lg" href={site.applyUrl}>
+              Apply Now
+            </Button>
+          </Reveal>
+        )}
+
+        {festive && (
+          <Reveal className="mt-8">
+            <p className="font-display text-xl italic text-gold-light">
+              Wishing you a restful festive season and a bright new year.
+            </p>
+          </Reveal>
+        )}
 
         <Reveal className="mt-8">
           <p className="text-sm text-cream/55">

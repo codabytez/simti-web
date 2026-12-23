@@ -11,6 +11,17 @@ export const site = {
   tagline: "Barrier-First Science, Always",
   url: "https://safeinmyskintraininginstitute.com",
   email: "hello@safeinmyskintraininginstitute.com",
+  /**
+   * Set to `false` between cohorts: every Apply button and link is hidden, and
+   * the closing CTA says applications will open soon instead of "now open".
+   */
+  applicationsOpen: false,
+  /**
+   * Christmas touches: snowfall on the hero and closing CTA, and a seasonal
+   * greeting. `"auto"` shows them from 15 December to 6 January by the
+   * visitor's date (see `useFestive`); `true` or `false` forces them on or off.
+   */
+  festive: "auto" as boolean | "auto",
   applyUrl: "https://tix.africa/discover/safe-in-my-skin-training-institute-simti-cohort-2",
   curriculumPdf: "/simti-cohort-2-curriculum.pdf",
   social: {

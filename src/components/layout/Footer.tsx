@@ -8,7 +8,7 @@ const programme = [
   { label: "About SIMTI", href: "#about" },
   { label: "Programme", href: "#programme" },
   { label: "Curriculum", href: "#curriculum" },
-  { label: "Apply", href: site.applyUrl },
+  ...(site.applicationsOpen ? [{ label: "Apply", href: site.applyUrl }] : []),
 ];
 
 const socials = [

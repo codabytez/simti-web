@@ -6,5 +6,6 @@ export * from "./CardTestimonial";
 export * from "./Eyebrow";
 export * from "./Logo";
 export * from "./SectionHeading";
+export * from "./Snowfall";
 export * from "./StatBlock";
 export * from "./icons";

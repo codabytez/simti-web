@@ -1,4 +1,5 @@
 import { Container } from "./Container";
+import { Snowfall } from "@/components/ui/Snowfall";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,6 +31,8 @@ interface SectionProps {
   size?: "sm" | "md" | "lg";
   /** Overlay film grain. Only legible on dark tones. */
   grain?: boolean;
+  /** Seasonal snowfall. Only legible on dark tones. */
+  snow?: boolean;
   /** Skip the built-in Container when the section manages its own width. */
   bleed?: boolean;
   className?: string;
@@ -49,6 +52,7 @@ export function Section({
   tone = "cream",
   size = "md",
   grain = false,
+  snow = false,
   bleed = false,
   className,
   containerClassName,
@@ -61,6 +65,7 @@ export function Section({
       {...rest}
     >
       {grain && <div className="grain" aria-hidden="true" />}
+      {snow && <Snowfall />}
       {bleed ? (
         children
       ) : (
