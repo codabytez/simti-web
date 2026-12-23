@@ -152,14 +152,16 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button
-              variant="primary"
-              size="sm"
-              href={site.applyUrl}
-              className="hidden md:inline-flex"
-            >
-              Apply Now
-            </Button>
+            {site.applicationsOpen && (
+              <Button
+                variant="primary"
+                size="sm"
+                href={site.applyUrl}
+                className="hidden md:inline-flex"
+              >
+                Apply Now
+              </Button>
+            )}
 
             <button
               ref={triggerRef}
@@ -222,22 +224,24 @@ export function Navbar() {
               ))}
             </nav>
 
-            <motion.div
-              className="relative px-6 mt-2"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.32, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Button
-                variant="primary"
-                size="lg"
-                href={site.applyUrl}
-                className="w-full"
-                onClick={close}
+            {site.applicationsOpen && (
+              <motion.div
+                className="relative px-6 mt-2"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.32, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
-                Apply Now
-              </Button>
-            </motion.div>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  href={site.applyUrl}
+                  className="w-full"
+                  onClick={close}
+                >
+                  Apply Now
+                </Button>
+              </motion.div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

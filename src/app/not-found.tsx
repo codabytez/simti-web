@@ -34,9 +34,11 @@ export default function NotFound() {
             <Button variant="primary" href="/">
               Back to Home
             </Button>
-            <Button variant="ghost" href={site.applyUrl}>
-              Apply for the Cohort
-            </Button>
+            {site.applicationsOpen && (
+              <Button variant="ghost" href={site.applyUrl}>
+                Apply for the Cohort
+              </Button>
+            )}
           </div>
         </Container>
       </main>

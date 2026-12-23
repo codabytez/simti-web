@@ -4,13 +4,15 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/layout";
-import { Button, Eyebrow } from "@/components/ui";
+import { Button, Eyebrow, Snowfall } from "@/components/ui";
 import { Reveal, Stagger } from "@/components/motion";
 import { heroTrustSignals } from "@/lib/content";
 import { site } from "@/lib/site";
+import { useFestive } from "@/hooks/useFestive";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const festive = useFestive();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -40,13 +42,16 @@ export function Hero() {
                    bg-[radial-gradient(circle,rgba(46,122,143,0.18),transparent_65%)] blur-3xl"
       />
       <div className="grain" aria-hidden="true" />
+      {festive && <Snowfall />}
 
       <Container className="relative py-24 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-20 items-center">
           <motion.div style={{ y: copyY, opacity: fade }}>
             <Stagger immediate stagger={0.09} delay={0.15}>
               <Reveal className="mb-6">
-                <Eyebrow variant="light">Cohort 2 · October 2026</Eyebrow>
+                <Eyebrow variant="light">
+                  {festive ? "Season\u2019s Greetings from SIMTI" : "Cohort 2 · October 2026"}
+                </Eyebrow>
               </Reveal>
 
               <Reveal>
@@ -65,9 +70,11 @@ export function Hero() {
 
               <Reveal className="mt-10">
                 <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4">
-                  <Button variant="primary" size="lg" href={site.applyUrl}>
-                    Apply for Cohort 2
-                  </Button>
+                  {site.applicationsOpen && (
+                    <Button variant="primary" size="lg" href={site.applyUrl}>
+                      Apply for Cohort 2
+                    </Button>
+                  )}
                   <Button variant="ghost" size="lg" href="#curriculum">
                     See Curriculum
                   </Button>

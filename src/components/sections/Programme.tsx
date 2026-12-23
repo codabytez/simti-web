@@ -33,11 +33,13 @@ export function Programme() {
             lead="SIMTI runs as a cohort-based programme, not a self-paced course. You move through three phases with a group of peers — from live training to research — building a professional community that lasts beyond the cohort."
           />
 
-          <Reveal standalone delay={0.2} className="mt-10">
-            <Button variant="primary" size="lg" href={site.applyUrl}>
-              Apply for the Next Cohort
-            </Button>
-          </Reveal>
+          {site.applicationsOpen && (
+            <Reveal standalone delay={0.2} className="mt-10">
+              <Button variant="primary" size="lg" href={site.applyUrl}>
+                Apply for the Next Cohort
+              </Button>
+            </Reveal>
+          )}
         </div>
 
         <Stagger stagger={0.09} className="grid grid-cols-1 sm:grid-cols-2 gap-4" as="ul">
